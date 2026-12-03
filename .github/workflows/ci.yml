@@ -128,6 +128,15 @@ jobs:
           sudo apt-get install -y --allow-downgrades ./chrome.deb
           google-chrome --version
 
+      # ChromeDriverもChromeと同じ157に固定（ランナーにプリインストールされたChromeDriverとのバージョン不一致を防ぐ）
+      - name: Install ChromeDriver 157
+        run: |
+          wget -q -O chromedriver.zip \
+            https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.38/linux64/chromedriver-linux64.zip
+          unzip -q chromedriver.zip -d "$RUNNER_TEMP"
+          echo "SE_CHROMEDRIVER=$RUNNER_TEMP/chromedriver-linux64/chromedriver" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/chromedriver-linux64/chromedriver" --version
+
       - name: Run System Tests
         env:
           RAILS_ENV: test
