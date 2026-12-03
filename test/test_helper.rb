@@ -1,7 +1,7 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
-# 全テストでstubを使用できるようにするため、minitest/mockをrequireする
+# 全テストでstubを使用できるようにするため、minitest/mock（minitest-mock gem）をrequireする
 require "minitest/mock"
 
 module ActiveSupport

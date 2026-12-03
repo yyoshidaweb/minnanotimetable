@@ -91,8 +91,10 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  # minitest5.2系を使用
-  gem "minitest", "~> 5.2"
+  gem "minitest", "~> 6.0"
+
+  # Minitest6系で本体から分離されたminitest/mock（stub）を使用するため
+  gem "minitest-mock"
 
   # N+1クエリを検出する [https://github.com/flyerhzm/bullet]
   gem "bullet"
